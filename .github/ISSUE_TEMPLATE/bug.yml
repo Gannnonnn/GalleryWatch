@@ -1,0 +1,23 @@
+name: 故障报告
+description: 用合成数据描述可复现的问题
+body:
+  - type: markdown
+    attributes:
+      value: 请先移除凭据、真实书名、个人路径和站点链接。不要上传数据库、配置或原始日志。
+  - type: textarea
+    id: environment
+    attributes:
+      label: 程序版本、Windows 版本、DPI 与运行方式
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤、预期及实际结果
+      description: 说明发生在哪一步，以及能否在隔离样例库复现。
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: 脱敏错误码及中断状态
