@@ -55,3 +55,6 @@ __pycache__/
 *.jpeg
 *.html
 *.csv
+.runtime-build-*/
+WebView2-LICENSE.txt
+WebView2-NOTICE.txt
