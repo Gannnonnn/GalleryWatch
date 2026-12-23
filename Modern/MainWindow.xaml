@@ -1,0 +1,132 @@
+<Window x:Class="GalleryWatch.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="using:GalleryWatch" Title="Gallery Watch">
+<Grid x:Name="Shell" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Loaded="Start">
+ <NavigationView x:Name="Nav" Margin="0,0,0,52" PaneDisplayMode="Top" IsBackButtonVisible="Collapsed" IsSettingsVisible="False" SelectionChanged="Navigate">
+ <NavigationView.MenuItems>
+  <NavigationViewItem IsEnabled="{x:Bind VM.Idle,Mode=OneWay}" Content="漫画库" Icon="Library" Tag="Library"/>
+  <NavigationViewItem IsEnabled="{x:Bind VM.Idle,Mode=OneWay}" Content="设置" Icon="Setting" Tag="Settings"/>
+ </NavigationView.MenuItems>
+ <Grid Padding="{StaticResource PageInset}">
+ <Grid x:Name="Library" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" RowSpacing="8">
+ <TextBlock Text="{x:Bind VM.Summary,Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis"/>
+ <Grid x:Name="Flow" Grid.Row="1" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto,*,Auto,*,Auto,*" SizeChanged="ArrangeFlow">
+  <SplitButton x:Name="Step0" Grid.Column="0" Tag="check" Click="StepClick" IsEnabled="{x:Bind VM.Idle,Mode=OneWay}" HorizontalAlignment="Stretch" MinHeight="48" AutomationProperties.Name="第 1 步，检查更新" ToolTipService.ToolTip="检查更新，按 Alt + 向下键展开更多操作">
+   <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+    <TextBlock Text="01" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+    <SymbolIcon x:Name="StepIcon0" Symbol="Refresh" VerticalAlignment="Center"/>
+    <TextBlock Text="检查更新" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
+   </StackPanel>
+   <SplitButton.Flyout>
+    <MenuFlyout>
+     <MenuFlyoutItem Text="打开原版" Tag="original" Click="Act"/>
+     <MenuFlyoutItem Text="打开目标页" Tag="target" Click="Act"/>
+     <MenuFlyoutItem Text="复制链接" Tag="copy" Click="Act"/>
+    </MenuFlyout>
+   </SplitButton.Flyout>
+  </SplitButton>
+  <FontIcon x:Name="Arrow0" Grid.Column="1" Glyph="&#xE72A;" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="16" Margin="8,0" AutomationProperties.AccessibilityView="Raw"/>
+  <SplitButton x:Name="Step1" Grid.Column="2" Tag="download" Click="StepClick" IsEnabled="{x:Bind VM.Idle,Mode=OneWay}" HorizontalAlignment="Stretch" MinHeight="48" AutomationProperties.Name="第 2 步，下载所选" ToolTipService.ToolTip="下载所选，按 Alt + 向下键展开更多操作">
+   <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+    <TextBlock Text="02" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+    <SymbolIcon x:Name="StepIcon1" Symbol="Download" VerticalAlignment="Center"/>
+    <TextBlock Text="下载所选" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
+   </StackPanel>
+   <SplitButton.Flyout>
+    <MenuFlyout>
+     <MenuFlyoutItem Text="下载未下载更新" Tag="missing" Click="Act"/>
+     <MenuFlyoutItem Text="打开下载目录" Tag="downloads" Click="Act"/>
+    </MenuFlyout>
+   </SplitButton.Flyout>
+  </SplitButton>
+  <FontIcon x:Name="Arrow1" Grid.Column="3" Glyph="&#xE72A;" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="16" Margin="8,0" AutomationProperties.AccessibilityView="Raw"/>
+  <SplitButton x:Name="Step2" Grid.Column="4" Tag="verify" Click="StepClick" IsEnabled="{x:Bind VM.Idle,Mode=OneWay}" HorizontalAlignment="Stretch" MinHeight="48" AutomationProperties.Name="第 3 步，核验下载" ToolTipService.ToolTip="核验下载，按 Alt + 向下键展开更多操作">
+   <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+    <TextBlock Text="03" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+    <SymbolIcon x:Name="StepIcon2" Symbol="Find" VerticalAlignment="Center"/>
+    <TextBlock Text="核验下载" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
+   </StackPanel>
+   <SplitButton.Flyout>
+    <MenuFlyout>
+     <MenuFlyoutItem Text="补下 Archive" Tag="retry" Click="Act"/>
+     <MenuFlyoutItem Text="查看待整理" Tag="other" Click="Act"/>
+     <MenuFlyoutItem Text="查看核验详情" Tag="detail" Click="Act"/>
+     <MenuFlyoutItem Text="打开日志目录" Tag="logs" Click="Act"/>
+    </MenuFlyout>
+   </SplitButton.Flyout>
+  </SplitButton>
+  <FontIcon x:Name="Arrow2" Grid.Column="5" Glyph="&#xE72A;" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="16" Margin="8,0" AutomationProperties.AccessibilityView="Raw"/>
+  <SplitButton x:Name="Step3" Grid.Column="6" Tag="commit" Click="StepClick" IsEnabled="{x:Bind VM.Idle,Mode=OneWay}" HorizontalAlignment="Stretch" MinHeight="48" AutomationProperties.Name="第 4 步，原位更新所选" ToolTipService.ToolTip="原位更新所选，按 Alt + 向下键展开更多操作">
+   <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+    <TextBlock Text="04" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+    <SymbolIcon x:Name="StepIcon3" Symbol="Save" VerticalAlignment="Center"/>
+    <TextBlock Text="原位更新所选" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
+   </StackPanel>
+   <SplitButton.Flyout>
+    <MenuFlyout>
+     <MenuFlyoutItem Text="选中全部可入库" Tag="ready" Click="Act"/>
+     <MenuFlyoutItem Text="仅选数据库同步" Tag="sync" Click="Act"/>
+     <MenuFlyoutItem Text="清空选择" Tag="clear" Click="Act"/>
+    </MenuFlyout>
+   </SplitButton.Flyout>
+  </SplitButton>
+ </Grid>
+ <Grid x:Name="Filters" Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+ <ComboBox x:Name="Filter" MinWidth="140" AutomationProperties.Name="状态筛选" SelectionChanged="FilterChanged"/>
+ <TextBox x:Name="Query" Grid.Column="1" PlaceholderText="搜索标题、GID 或路径" AutomationProperties.Name="搜索漫画" TextChanged="SearchChanged"/>
+ <CheckBox x:Name="Review" Content="仅检查已有更新" Grid.Column="2"/>
+ </Grid>
+ <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+ <TextBlock Text="{x:Bind VM.Totals,Mode=OneWay}" Style="{StaticResource Muted}" TextWrapping="Wrap"/>
+ <TextBlock Grid.Column="1" x:Name="Count" Style="{StaticResource Muted}"/>
+ </Grid>
+ <ListView IsEnabled="{x:Bind VM.Idle,Mode=OneWay}" Grid.Row="4" x:Name="Books" ItemsSource="{x:Bind VM.Rows,Mode=OneWay}" SelectionMode="Extended" SelectionChanged="Selected" KeyDown="Key" AutomationProperties.Name="漫画更新与下载核验" RightTapped="SelectRight" SizeChanged="ResizeList">
+ <ListView.ContextFlyout><MenuFlyout>
+ <MenuFlyoutItem Text="查看核验详情" Tag="detail" Click="Act"/><MenuFlyoutItem Text="打开目标页" Tag="target" Click="Act"/><MenuFlyoutItem Text="打开原版" Tag="original" Click="Act"/><MenuFlyoutItem Text="复制链接" Tag="copy" Click="Act"/><MenuFlyoutItem Text="下载所选" Tag="download" Click="Act"/><MenuFlyoutItem Text="补下 Archive" Tag="retry" Click="Act"/><MenuFlyoutItem Text="原位更新所选" Tag="commit" Click="Act"/>
+ </MenuFlyout></ListView.ContextFlyout>
+ <ListView.ItemContainerStyle><Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}"><Setter Property="HorizontalContentAlignment" Value="Stretch"/></Style></ListView.ItemContainerStyle>
+ <ListView.ItemTemplate>
+ <DataTemplate x:DataType="local:Row">
+ <Grid ColumnDefinitions="*,152,168" ColumnSpacing="16" Padding="0,8" AutomationProperties.Name="{x:Bind Detail}" DoubleTapped="OpenRow" Loaded="FitRow" SizeChanged="FitRow">
+  <StackPanel VerticalAlignment="Center" Spacing="2" ToolTipService.ToolTip="{x:Bind Detail}">
+   <TextBlock Text="{x:Bind Title}" Style="{StaticResource Line}"/>
+   <TextBlock Text="{x:Bind Metadata}" Style="{StaticResource Muted}"/>
+  </StackPanel>
+  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" DoubleTapped="ShowDetail" ToolTipService.ToolTip="{x:Bind Detail}">
+   <TextBlock Text="{x:Bind State}" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+   <TextBlock Text="{x:Bind Result}" Style="{StaticResource Muted}"/>
+  </StackPanel>
+  <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="2">
+   <StackPanel Orientation="Horizontal" Spacing="8"><TextBlock Text="线上" Style="{StaticResource Muted}"/><TextBlock Text="{x:Bind Online}" Style="{StaticResource Muted}"/><TextBlock Text="{x:Bind BookId}" Style="{StaticResource Muted}"/></StackPanel>
+   <StackPanel Orientation="Horizontal" Spacing="8"><TextBlock Text="本地" Style="{StaticResource Muted}"/><TextBlock Text="{x:Bind LocalPages}" Style="{StaticResource Muted}"/></StackPanel>
+  </StackPanel>
+ </Grid></DataTemplate></ListView.ItemTemplate>
+ </ListView>
+ <TextBlock Grid.Row="4" x:Name="Empty" Text="当前筛选下没有条目" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" IsHitTestVisible="False"/>
+ <Expander x:Name="LogPane" Grid.Row="5" Header="操作日志" Style="{StaticResource Group}"><ScrollViewer x:Name="LogScroll" MaxHeight="136"><TextBlock Text="{x:Bind VM.History,Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" Style="{StaticResource CaptionTextBlockStyle}"/></ScrollViewer></Expander>
+ <TextBlock Grid.Row="6" Text="Ctrl / Shift 多选，双击打开网页，Enter 查看详情，每步右侧的下拉菜单提供更多操作" Style="{StaticResource Muted}"/>
+ </Grid>
+ <Grid x:Name="Settings" Visibility="Collapsed" RowDefinitions="*,Auto">
+ <ScrollViewer x:Name="PreferenceScroll" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" IsEnabled="{x:Bind VM.Idle,Mode=OneWay}"><StackPanel x:Name="PreferenceGroups" MaxWidth="800" HorizontalAlignment="Left" Spacing="8" Padding="0,4,8,16">
+ <TextBlock Text="偏好设置" Style="{StaticResource SubtitleTextBlockStyle}"/>
+ <ComboBox x:Name="Theme" Header="外观" SelectionChanged="Preview" MinWidth="200"><x:String>跟随系统</x:String><x:String>浅色</x:String><x:String>深色</x:String></ComboBox>
+ <Expander Header="目录" Style="{StaticResource Group}" IsExpanded="True"><StackPanel x:Name="Group0" Spacing="12"/></Expander>
+<Expander Header="下载" Style="{StaticResource Group}" ><StackPanel x:Name="Group1" Spacing="12"/></Expander>
+<Expander Header="检查与节奏" Style="{StaticResource Group}" ><StackPanel x:Name="Group2" Spacing="12"/></Expander>
+<Expander Header="入库与清理" Style="{StaticResource Group}" ><StackPanel x:Name="Group3" Spacing="12"/></Expander>
+<Expander Header="维护" Style="{StaticResource Group}" ><StackPanel x:Name="Group4" Spacing="12"/></Expander>
+ </StackPanel></ScrollViewer>
+ <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+ <Button Style="{StaticResource AccentButtonStyle}" Content="保存" Click="SaveSettings" IsEnabled="{x:Bind VM.Idle,Mode=OneWay}"/><Button Content="取消" Click="ResetForm" IsEnabled="{x:Bind VM.Idle,Mode=OneWay}"/><Button Content="恢复默认参数" Click="Defaults" IsEnabled="{x:Bind VM.Idle,Mode=OneWay}"/>
+ </StackPanel>
+ </Grid>
+ </Grid>
+ </NavigationView>
+ <Grid VerticalAlignment="Bottom" x:Name="StatusBar" Padding="20,4,20,8" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+ <StackPanel VerticalAlignment="Center" Spacing="4">
+ <ProgressBar Value="{x:Bind VM.Percent,Mode=OneWay}" AutomationProperties.Name="任务进度"/>
+ <TextBlock x:Name="Feedback" Text="{x:Bind VM.Status,Mode=OneWay}" AutomationProperties.LiveSetting="Polite" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind VM.Status,Mode=OneWay}"/>
+ </StackPanel>
+ <TextBlock Grid.Column="1" x:Name="Time" VerticalAlignment="Center" Style="{StaticResource Muted}"/>
+ <Button Grid.Column="2" x:Name="Cancel" Content="取消扫描" Click="CancelScan" Visibility="Collapsed"/>
+ </Grid>
+ <Grid x:Name="QueueHost" Visibility="Collapsed" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"/>
+</Grid></Window>

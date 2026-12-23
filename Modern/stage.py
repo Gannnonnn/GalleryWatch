@@ -1,0 +1,20 @@
+from pathlib import Path
+import shutil,sys
+base=Path(__file__).resolve().parent.parent
+out=Path(sys.argv[1]).resolve()
+assert (out/'GalleryWatch.exe').exists() and out!=base
+source=(base/'library_update.py').read_text('utf-8-sig')
+source=source[:source.index('def ui():')]+source[source.index('def worker_row('):]
+source=source[:source.rindex(' import msvcrt\n with (HERE/')].replace('GalleryWatch-1.9.1.exe','GalleryWatch.exe')
+compile(source,'library_update.py','exec')
+(out/'library_update.py').write_text(source,'utf8')
+shutil.copytree(base/'runtime',out/'runtime',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc','*.log','*.sqlite','*.torrent','*.cbz'))
+licenses=out/'licenses'
+licenses.mkdir(exist_ok=True)
+for package in ['microsoft.windowsappsdk','microsoft.web.webview2','microsoft.netcore.app.runtime.win-x64','system.security.cryptography.protecteddata','microsoft.windowsappsdk.winui','microsoft.windowsappsdk.runtime']:
+ for f in (base/'.tools'/'packages'/package).glob('*/*.txt'):
+  if 'license' in f.name.lower() or 'notice' in f.name.lower():
+   shutil.copyfile(f,licenses/(package+'-'+f.name))
+readme=(base/'使用说明.txt').read_text('utf-8-sig').replace('1.9.1','2.0').replace('GalleryWatch-2.0.exe','GalleryWatch.exe').replace('设置与维护 → 偏好设置','设置').replace('设置与维护','设置 → 维护').replace('双击核验列','按 Enter 或双击核验列').replace('操作流程','操作流程\n各步骤右侧的下拉菜单提供批量选择、下载未下载更新、补下、打开目录等操作。Ctrl 和 Shift 可多选。设置页可选择跟随系统、浅色或深色。')
+readme=readme.replace('密码只在当次队列使用。','可在下载设置中输入或清除密码，保存后生效。登录框默认记住密码，验证通过后使用当前 Windows 用户加密保存。更换电脑、端口或用户名后需重新输入。')
+(out/'使用说明.txt').write_text(readme,'utf-8-sig')
