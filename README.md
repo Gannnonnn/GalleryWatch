@@ -45,3 +45,7 @@ py -3.12 -I -B tools/prepare_runtime.py
 - [gui](gui/) 保存 1.9.1 WinForms 实现。[使用说明](使用说明.txt) 是历史说明及构建输入。
 - [legacy/cli](legacy/cli/) 保存早期命令行实现，独立于当前手动扫描流程。
 - [贡献与测试](CONTRIBUTING.md) · [项目约定](AGENTS.md)
+
+## 许可证
+
+Gallery Watch 原创代码及文档采用 [GNU GPL v3.0 only](LICENSE)。允许使用、修改和商业分发。分发修改版时须遵守 GPLv3，提供二进制时须按许可提供对应源码。随附的第三方依赖保留各自条款。当前自包含包尚未完成分发许可核验，详见 [授权范围与发布检查](LICENSING.md)。
